@@ -654,11 +654,7 @@ export default function App() {
           <h1 className="sr">Kasir ObatKu</h1>
           <div className="logo">
             <span className="mark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10.5 20.5L3 13L10.5 5.5"/>
-                <path d="M13.5 5.5L21 13L13.5 20.5"/>
-                <line x1="12" y1="2" x2="12" y2="24"/>
-              </svg>
+              <img src="/icon-192.png" alt="" width="18" height="18" style={{ borderRadius: '4px' }} />
             </span>
             <strong>ObatKu</strong>
           </div>
@@ -733,10 +729,48 @@ export default function App() {
         </header>
 
         {loading ? (
-          <main className="main stack">
-            <section className="card" role="status">
-              <h2>Memuat data kasir</h2>
-              <p className="muted">Mengambil data stok dan transaksi terbaru.</p>
+          <main className="main">
+            <section aria-label="Memuat data">
+              <div className="sechead">
+                <div className="skeleton-title skeleton-shimmer"></div>
+              </div>
+              <div className="skeleton-text skeleton-shimmer" style={{ width: '60%', marginBottom: '16px' }}></div>
+              <div className="ocards">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div className="ocard skeleton-ocard" key={i}>
+                    <div className="skeleton-line skeleton-shimmer"></div>
+                    <div className="skeleton-line skeleton-shimmer" style={{ width: '70%' }}></div>
+                    <div className="skeleton-badge skeleton-shimmer" style={{ width: '80px', marginTop: '8px' }}></div>
+                  </div>
+                ))}
+              </div>
+            </section>
+            
+            <section aria-label="Memuat daftar obat" style={{ marginTop: '32px' }}>
+              <div className="sechead">
+                <div className="skeleton-title skeleton-shimmer"></div>
+              </div>
+              <div className="grid">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div className="pcard skeleton-card" key={i}>
+                    <span className="thumb skeleton-thumb">
+                      <div className="skeleton-shimmer"></div>
+                    </span>
+                    <div className="pbody">
+                      <div className="ptop">
+                        <span className="skeleton-tag skeleton-shimmer"></span>
+                        <span className="skeleton-price skeleton-shimmer"></span>
+                      </div>
+                      <div className="skeleton-name skeleton-shimmer"></div>
+                      <div className="skeleton-badge skeleton-shimmer"></div>
+                      <div className="pact">
+                        <div className="skeleton-stepper skeleton-shimmer"></div>
+                        <div className="skeleton-button skeleton-shimmer"></div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </section>
           </main>
         ) : loadErr && !hasLoaded ? (
