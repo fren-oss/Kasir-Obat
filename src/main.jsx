@@ -3,16 +3,42 @@ import { MotionConfig } from "framer-motion";
 import App from "./App";
 import "./styles.css";
 
-// Register service worker for PWA
+// Register service worker for PWA with auto-update
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
       .then((registration) => {
         console.log('SW registered:', registration);
+        
+        // Check for updates every 60 seconds
+        setInterval(() => {
+          registration.update();
+        }, 60000);
+        
+        // Detect when new service worker is waiting
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          console.log('New service worker found, installing...');
+          
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // New service worker is ready
+              console.log('New service worker installed, reloading...');
+              // Auto-reload to activate new version
+              window.location.reload();
+            }
+          });
+        });
       })
       .catch((error) => {
         console.log('SW registration failed:', error);
       });
+  });
+  
+  // Listen for controller change (new service worker activated)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    console.log('Service worker controller changed, reloading...');
+    window.location.reload();
   });
 }
 
