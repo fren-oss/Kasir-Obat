@@ -1,58 +1,94 @@
-# Kasir Apotek
+# Kasir Obat (ObatKu)
 
 Aplikasi kasir apotek berbasis React dan Vite dengan Google Sheets sebagai penyimpanan data melalui Google Apps Script.
 
-## Fitur
+## 🚀 Fitur
 
-- Transaksi penjualan dengan keranjang, jumlah bayar, dan kembalian.
-- Pencarian serta filter obat berdasarkan kategori.
-- Pengelolaan stok obat dan peringatan stok menipis atau kedaluwarsa.
-- Riwayat transaksi, ringkasan penjualan, dan grafik.
-- Sinkronisasi data berkala tanpa menutupi halaman dengan spinner.
-- Tampilan responsif untuk desktop, tablet, dan ponsel.
+- ✅ **Transaksi Penjualan** - Keranjang belanja, pembayaran, kembalian
+- ✅ **Manajemen Stok** - Pencatatan obat masuk, peringatan stok menipis
+- ✅ **Riwayat Transaksi** - Rekap penjualan dan grafik
+- ✅ **Filter & Pencarian** - Kategori obat dan search realtime
+- ✅ **PWA Ready** - Install ke home screen (Android/iOS)
+- ✅ **Responsive** - Desktop, tablet, dan mobile
+- ✅ **Dark Mode UI** - Modern interface dengan skeleton loading
 
-## Menjalankan aplikasi
+## 📦 Teknologi
 
-1. Instal dependensi: `npm install`
-2. Salin `.env.example` menjadi `.env`.
-3. Isi `VITE_SCRIPT_URL` di `.env` dengan URL Web App Apps Script.
-4. Jalankan `npm run dev`.
+- **Frontend**: React 18 + Vite
+- **UI**: Framer Motion, Lucide Icons
+- **Backend**: Google Apps Script + Google Sheets
+- **Deployment**: Vercel
+- **PWA**: Service Worker, Web Manifest
 
-Panduan setup lengkap ada di [docs/setup.md](./docs/setup.md).
+## 🛠️ Setup Lokal
 
-## Backend dan data demo
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-- Backend utama untuk deployment Apps Script: [apps-script/Code.gs](./apps-script/Code.gs).
-- Import data demo: [apps-script/ImportData.gs](./apps-script/ImportData.gs).
-- Migrasi sheet Penjualan lama: [apps-script/UpdateSheetPenjualan.gs](./apps-script/UpdateSheetPenjualan.gs).
-- Contoh data obat: [data/obat-demo.csv](./data/obat-demo.csv).
+2. **Setup environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` dan isi `VITE_SCRIPT_URL` dengan URL Google Apps Script.
 
-Lihat [panduan import data](./docs/import-data.md) sebelum memasukkan data demo. Panduan migrasi lama tersedia di [docs/migrasi-sheet-penjualan.md](./docs/migrasi-sheet-penjualan.md).
+3. **Run development server**
+   ```bash
+   npm run dev
+   ```
 
-## Struktur proyek
+4. **Build untuk production**
+   ```bash
+   npm run build
+   ```
 
-```text
+## 🔗 Google Apps Script Setup
+
+1. Buat Google Spreadsheet baru
+2. Buat 3 sheets: `Obat`, `Penjualan`, `Pembelian`
+3. Buka **Extensions** → **Apps Script**
+4. Copy code dari `apps-script/Code.gs`
+5. Deploy sebagai **Web App**
+6. Set akses ke **Anyone**
+7. Copy deployment URL ke `.env`
+
+## 📁 Struktur Project
+
+```
 .
-├── apps-script/          # Backend dan utilitas Google Apps Script
-├── data/                 # Data contoh
-├── docs/                 # Panduan penggunaan dan migrasi
 ├── src/
-│   ├── pages/            # Layar Kasir, Stok, dan Riwayat
-│   ├── App.jsx           # Login, navigasi, dan pemuatan data
-│   ├── api.js            # Komunikasi dengan Apps Script
-│   ├── lib.js            # Utilitas bersama
-│   ├── motion.js         # Pengaturan animasi kartu
-│   └── styles.css        # Gaya dan layout responsif
-├── .env.example          # Template konfigurasi lokal
-├── index.html
-├── package.json
-└── vite.config.js
+│   ├── pages/           # Kasir, Stok, Pembelian, Riwayat
+│   ├── App.jsx          # Main app + routing
+│   ├── api.js           # Google Sheets API
+│   ├── lib.js           # Utils
+│   ├── motion.js        # Framer Motion configs
+│   └── styles.css       # Global styles
+├── public/
+│   ├── icon-192.png     # PWA icon
+│   ├── icon-512.png     # PWA icon
+│   ├── manifest.json    # PWA manifest
+│   └── sw.js            # Service worker
+├── apps-script/         # Backend code
+├── .env                 # Environment variables
+├── index.html           # Entry point
+└── vite.config.js       # Vite config
 ```
 
-## Build
+## 🌐 Deployment
 
-```bash
-npm run build
-```
+App sudah ter-deploy di: **https://kasir-obat.vercel.app**
 
-Hasil build dibuat di `dist/`. Folder tersebut merupakan output yang dapat dibuat ulang dan tidak perlu diedit manual.
+### Deploy ke Vercel:
+1. Push code ke GitHub
+2. Import project di Vercel
+3. Add environment variable `VITE_SCRIPT_URL`
+4. Deploy!
+
+## 👤 Author
+
+Developed by **Fren**
+
+## 📄 License
+
+MIT License
