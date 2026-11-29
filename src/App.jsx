@@ -785,30 +785,26 @@ export default function App() {
           </main>
         ) : (
           <ErrorBoundary>
-            <Suspense
-              fallback={
-                <main className="main stack" role="status">
-                  <p className="muted">Memuat halaman...</p>
-                </main>
-              }
-            >
+            <Suspense fallback={null}>
               {isKasir ? (
                 <View data={data} reload={reload} q={q} go={setTab} />
               ) : (
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.main
+                  <motion.div
                     key={tab}
-                    className="main stack"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+                    style={{ width: '100%' }}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
                     transition={{
-                      duration: reduceMotion ? 0 : 0.18,
-                      ease: "easeInOut",
+                      duration: reduceMotion ? 0 : 0.2,
+                      ease: [0.4, 0, 0.2, 1],
                     }}
                   >
-                    <View data={data} reload={reload} />
-                  </motion.main>
+                    <main className="main stack">
+                      <View data={data} reload={reload} />
+                    </main>
+                  </motion.div>
                 </AnimatePresence>
               )}
             </Suspense>
