@@ -2775,9 +2775,9 @@ th {
   overflow: hidden;
   background: linear-gradient(
     90deg,
-    rgba(230, 230, 230, 0.6) 0%,
-    rgba(245, 245, 245, 0.8) 50%,
-    rgba(230, 230, 230, 0.6) 100%
+    rgba(180, 180, 180, 0.6) 0%,
+    rgba(200, 200, 200, 0.8) 50%,
+    rgba(180, 180, 180, 0.6) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
@@ -2798,7 +2798,7 @@ th {
   min-width: 100px;
   height: 100px;
   border-radius: 16px;
-  background: rgba(230, 230, 230, 0.5);
+  background: rgba(180, 180, 180, 0.5);
 }
 
 .skeleton-tag {
@@ -2867,9 +2867,9 @@ th {
   margin-bottom: 8px;
   background: linear-gradient(
     90deg,
-    rgba(230, 230, 230, 0.6) 0%,
-    rgba(245, 245, 245, 0.8) 50%,
-    rgba(230, 230, 230, 0.6) 100%
+    rgba(180, 180, 180, 0.6) 0%,
+    rgba(200, 200, 200, 0.8) 50%,
+    rgba(180, 180, 180, 0.6) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
