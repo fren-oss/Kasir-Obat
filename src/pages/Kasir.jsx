@@ -37,6 +37,28 @@ const Stepper = memo(function Stepper({ qty, onMinus, onPlus, plusOff }) {
   );
 });
 
+const SkeletonCard = memo(function SkeletonCard() {
+  return (
+    <div className="pcard skeleton-card">
+      <span className="thumb skeleton-thumb">
+        <div className="skeleton-shimmer"></div>
+      </span>
+      <div className="pbody">
+        <div className="ptop">
+          <span className="skeleton-tag skeleton-shimmer"></span>
+          <span className="skeleton-price skeleton-shimmer"></span>
+        </div>
+        <div className="skeleton-name skeleton-shimmer"></div>
+        <div className="skeleton-badge skeleton-shimmer"></div>
+        <div className="pact">
+          <div className="skeleton-stepper skeleton-shimmer"></div>
+          <div className="skeleton-button skeleton-shimmer"></div>
+        </div>
+      </div>
+    </div>
+  );
+});
+
 export default function Kasir({ data, reload, q, go }) {
   const reduceMotion = useReducedMotion();
   const obat = data?.obat || [];
@@ -226,37 +248,43 @@ export default function Kasir({ data, reload, q, go }) {
             </div>
           </div>
           <div className="grid">
-            {list.map((o, index) => {
-              const n = qtyOf(o.id);
-              return (
-                <motion.div
-                  className="pcard cat-card"
-                  key={o.id}
-                  style={categoryStyle(o.kategori)}
-                  {...enterCard(index)}
-                  whileHover={{ y: -5, transition: { type: "spring", stiffness: 350, damping: 24 } }}
-                  whileTap={{ scale: 0.99 }}
-                >
-                  <span className="thumb"><Pill size={30} aria-hidden="true" /></span>
-                  <div className="pbody">
-                    <div className="ptop"><span className="cat-tag">{o.kategori || "Obat"}</span><strong>{rp(o.harga)}</strong></div>
-                    <div className="pname">{o.nama}</div>
-                    <span className={o.stok <= 0 ? "badge danger" : o.stok <= LOW_STOCK_LIMIT ? "badge warn" : "badge"}>{o.stok > 0 ? `Stok ${o.stok}` : "Habis"}</span>
-                    <div className="pact">
-                      <Stepper qty={n} plusOff={n >= o.stok} onMinus={() => step(o.id, -1)} onPlus={() => step(o.id, 1)} />
-                      <div className="pact-actions">
-                        {n ? (
-                          <button className="xb" aria-label={`Hapus ${o.nama}`} onClick={() => remove(o.id)}><X size={16} /></button>
-                        ) : (
-                          <button className="pb" aria-label={`Tambah ${o.nama}`} disabled={o.stok <= 0} onClick={() => add(o)}><Plus size={18} /></button>
-                        )}
+            {!obat.length ? (
+              // Show skeleton loading when data is empty (still loading)
+              Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
+            ) : list.length === 0 ? (
+              <p className="muted">Obat tidak ditemukan.</p>
+            ) : (
+              list.map((o, index) => {
+                const n = qtyOf(o.id);
+                return (
+                  <motion.div
+                    className="pcard cat-card"
+                    key={o.id}
+                    style={categoryStyle(o.kategori)}
+                    {...enterCard(index)}
+                    whileHover={{ y: -5, transition: { type: "spring", stiffness: 350, damping: 24 } }}
+                    whileTap={{ scale: 0.99 }}
+                  >
+                    <span className="thumb"><Pill size={30} aria-hidden="true" /></span>
+                    <div className="pbody">
+                      <div className="ptop"><span className="cat-tag">{o.kategori || "Obat"}</span><strong>{rp(o.harga)}</strong></div>
+                      <div className="pname">{o.nama}</div>
+                      <span className={o.stok <= 0 ? "badge danger" : o.stok <= LOW_STOCK_LIMIT ? "badge warn" : "badge"}>{o.stok > 0 ? `Stok ${o.stok}` : "Habis"}</span>
+                      <div className="pact">
+                        <Stepper qty={n} plusOff={n >= o.stok} onMinus={() => step(o.id, -1)} onPlus={() => step(o.id, 1)} />
+                        <div className="pact-actions">
+                          {n ? (
+                            <button className="xb" aria-label={`Hapus ${o.nama}`} onClick={() => remove(o.id)}><X size={16} /></button>
+                          ) : (
+                            <button className="pb" aria-label={`Tambah ${o.nama}`} disabled={o.stok <= 0} onClick={() => add(o)}><Plus size={18} /></button>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-            {!list.length && <p className="muted">Obat tidak ditemukan.</p>}
+                  </motion.div>
+                );
+              })
+            )}
           </div>
         </section>
       </main>

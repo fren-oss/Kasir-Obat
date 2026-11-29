@@ -654,7 +654,11 @@ export default function App() {
           <h1 className="sr">Kasir ObatKu</h1>
           <div className="logo">
             <span className="mark">
-              <Pill size={18} aria-hidden="true" />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10.5 20.5L3 13L10.5 5.5"/>
+                <path d="M13.5 5.5L21 13L13.5 20.5"/>
+                <line x1="12" y1="2" x2="12" y2="24"/>
+              </svg>
             </span>
             <strong>ObatKu</strong>
           </div>
