@@ -170,6 +170,7 @@ button {
 .main {
   grid-area: main;
   min-width: 0;
+  min-height: calc(100vh - 120px);
   padding: 28px;
   border-radius: 28px;
   display: grid;
@@ -1749,6 +1750,10 @@ th {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "nav" "main" "panel";
     grid-template-rows: auto;
+    min-height: 100vh;
+  }
+  .main {
+    min-height: calc(100vh - 100px);
   }
   .panel {
     position: static;
@@ -2655,6 +2660,14 @@ th {
 @media screen and (orientation: landscape) and (min-width: 768px) {
   body {
     overflow-x: hidden;
+  }
+  
+  .frame {
+    min-height: 100vh;
+  }
+  
+  .main {
+    min-height: calc(100vh - 100px);
   }
   
   /* Make container wider in landscape */
